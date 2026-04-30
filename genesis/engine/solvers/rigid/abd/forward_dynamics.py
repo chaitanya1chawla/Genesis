@@ -159,7 +159,10 @@ def func_forward_dynamics(
     is_backward: ti.template(),
 ):
     func_compute_mass_matrix(
-        implicit_damping=ti.static(static_rigid_sim_config.integrator == gs.integrator.approximate_implicitfast),
+        implicit_damping=ti.static(
+            static_rigid_sim_config.integrator == gs.integrator.approximate_implicitfast
+            and not static_rigid_sim_config.disable_implicit_damping
+        ),
         links_state=links_state,
         links_info=links_info,
         dofs_state=dofs_state,

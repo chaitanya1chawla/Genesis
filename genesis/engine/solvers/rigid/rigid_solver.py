@@ -414,6 +414,7 @@ class RigidSolver(Solver):
             box_box_detection=self._box_box_detection,
             sparse_solve=self._options.sparse_solve,
             integrator=self._integrator,
+            disable_implicit_damping=getattr(self._options, "disable_implicit_damping", False),
             solver_type=self._options.constraint_solver,
         )
 
@@ -3060,7 +3061,10 @@ def kernel_step_2(
         is_backward=is_backward,
     )
 
-    if ti.static(static_rigid_sim_config.integrator != gs.integrator.approximate_implicitfast):
+    if ti.static(
+        static_rigid_sim_config.integrator != gs.integrator.approximate_implicitfast
+        and not static_rigid_sim_config.disable_implicit_damping
+    ):
         func_implicit_damping(
             dofs_state=dofs_state,
             dofs_info=dofs_info,

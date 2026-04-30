@@ -1836,6 +1836,7 @@ class StructRigidSimStaticConfig(metaclass=AutoInitMeta):
     box_box_detection: bool
     sparse_solve: bool
     integrator: int
+    disable_implicit_damping: bool = False
     solver_type: int
     requires_grad: bool
     enable_tiled_cholesky_mass_matrix: bool = False

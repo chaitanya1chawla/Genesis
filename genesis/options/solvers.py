@@ -311,6 +311,8 @@ class RigidOptions(Options):
         integration scheme systematically, including for computing the acceleration resulting from the constraints
         and external forces. Although this approximation is wrong in theory, it works resonably well in practice.
         Defaults to 'approximate_implicitfast'.
+    disable_implicit_damping : bool, optional
+        Whether to disable implicit damping terms applied by the rigid integrators. Defaults to False.
     IK_max_targets : int, optional
         Maximum number of IK targets. Increasing this doesn't affect IK solving speed, but will increase memory usage.
         Defaults to 6.
@@ -371,6 +373,7 @@ class RigidOptions(Options):
     max_collision_pairs: int = 150
     multiplier_collision_broad_phase: int = 8
     integrator: gs.integrator = gs.integrator.approximate_implicitfast
+    disable_implicit_damping: bool = False
     IK_max_targets: int = 6
 
     # batching info
